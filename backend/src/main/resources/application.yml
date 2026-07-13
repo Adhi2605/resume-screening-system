@@ -1,0 +1,78 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  # Auto-loads backend/.env (KEY=VALUE, same syntax as .env.example) as Spring
+  # properties on startup. This means DB_USERNAME, DB_PASSWORD, JWT_SECRET,
+  # etc. no longer depend on the shell correctly exporting environment
+  # variables — just edit backend/.env and run `mvn spring-boot:run`.
+  # "optional:" means startup doesn't fail if the file is missing (e.g. in
+  # Docker/Render, where real env vars are used instead).
+  config:
+    import: "optional:file:.env[.properties]"
+
+  application:
+    name: resume-screening-system
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/resume_screening_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 15MB
+      max-request-size: 100MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:replace-this-with-a-long-random-base64-secret-in-production-min-256-bits}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}   # 24 hours
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  file-storage:
+    upload-dir: ${UPLOAD_DIR:./uploads/resumes}
+    report-dir: ${REPORT_DIR:./uploads/reports}
+  ai:
+    provider: ${AI_PROVIDER:gemini}          # gemini | openai
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: gemini-2.0-flash
+      endpoint: https://generativelanguage.googleapis.com/v1beta/models
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o-mini
+      endpoint: https://api.openai.com/v1/chat/completions
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    com.atsapp.resumescreening: INFO
+    org.springframework.security: WARN

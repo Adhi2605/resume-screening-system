@@ -1,0 +1,15 @@
+target/
+uploads/
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.mvn/
+mvnw
+mvnw.cmd
+.env
+.env.*
+Dockerfile
+.dockerignore
+README.md

@@ -1,0 +1,26 @@
+# Activated with SPRING_PROFILES_ACTIVE=prod
+# Values here override application.yml. Secrets are read from environment
+# variables only — nothing sensitive is hard-coded.
+
+server:
+  port: ${PORT:8080}   # Render injects PORT; defaults to 8080 elsewhere
+
+spring:
+  datasource:
+    url: ${DB_URL}      # e.g. jdbc:mysql://<host>:3306/resume_screening_db?useSSL=true&serverTimezone=UTC
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is managed explicitly via database/schema.sql
+    show-sql: false
+
+app:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS}   # e.g. https://your-app.vercel.app
+
+logging:
+  level:
+    root: WARN
+    com.atsapp.resumescreening: INFO

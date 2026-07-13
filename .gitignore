@@ -1,0 +1,17 @@
+# Environment
+.env
+.env.local
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
